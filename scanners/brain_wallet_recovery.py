@@ -56,7 +56,7 @@ def mutate_code(code, corpus):
     if action == 'add' and corpus:
         insert_at = random.randint(0, len(new_lines))
         line = random.choice(random.choice(corpus).splitlines())
-        line = line.replace(/"', "'")[:120]
+        line = line.replace(chr(34), chr(39))[:120]
         new_lines.insert(insert_at, line)
     elif action == 'modify' and new_lines:
         i = random.randint(0, len(new_lines) - 1)
